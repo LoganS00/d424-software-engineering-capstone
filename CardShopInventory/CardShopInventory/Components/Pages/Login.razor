@@ -6,6 +6,7 @@
 @using CardShopInventory.Services
 @inject IAdminAccountService AdminAccountService
 @inject NavigationManager Nav
+@inject IWebHostEnvironment Env
 
 <PageTitle>Admin Login</PageTitle>
 
@@ -43,7 +44,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        if (!await AdminAccountService.AdminExistsAsync())
+        if (Env.IsDevelopment() && !await AdminAccountService.AdminExistsAsync())
         {
             Nav.NavigateTo("/setup", forceLoad: true);
         }

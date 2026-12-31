@@ -6,36 +6,44 @@
 @using CardShopInventory.Services
 @inject IAdminAccountService AdminAccountService
 @inject NavigationManager Nav
+@inject IWebHostEnvironment Env
 
 <PageTitle>Initial Setup</PageTitle>
 
-<h1>Create Admin Account</h1>
-<p>No admin account exists yet. Create one now to continue.</p>
+@if (!Env.IsDevelopment())
+{
+    <p>Setup is turned off on the hosted site. The admin account is created from the server's settings.</p>
+}
+else
+{
+    <h1>Create Admin Account</h1>
+    <p>No admin account exists yet. Create one now to continue.</p>
 
-<EditForm Model="Input" method="post" FormName="Setup" OnValidSubmit="HandleSetup">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
+    <EditForm Model="Input" method="post" FormName="Setup" OnValidSubmit="HandleSetup">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
 
-    <div class="mb-3">
-        <label>Admin Username</label>
-        <InputText class="form-control" @bind-Value="Input.Username" />
-    </div>
-    <div class="mb-3">
-        <label>Password</label>
-        <InputText type="password" class="form-control" @bind-Value="Input.Password" />
-    </div>
-    <div class="mb-3">
-        <label>Confirm Password</label>
-        <InputText type="password" class="form-control" @bind-Value="Input.ConfirmPassword" />
-    </div>
+        <div class="mb-3">
+            <label>Admin Username</label>
+            <InputText class="form-control" @bind-Value="Input.Username" />
+        </div>
+        <div class="mb-3">
+            <label>Password</label>
+            <InputText type="password" class="form-control" @bind-Value="Input.Password" />
+        </div>
+        <div class="mb-3">
+            <label>Confirm Password</label>
+            <InputText type="password" class="form-control" @bind-Value="Input.ConfirmPassword" />
+        </div>
 
-    @if (!string.IsNullOrEmpty(errorMessage))
-    {
-        <div class="alert alert-danger">@errorMessage</div>
-    }
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger">@errorMessage</div>
+        }
 
-    <button class="btn btn-primary" type="submit">Create Admin Account</button>
-</EditForm>
+        <button class="btn btn-primary" type="submit">Create Admin Account</button>
+    </EditForm>
+}
 
 @code {
     [CascadingParameter]
@@ -56,6 +64,8 @@
 
     private async Task HandleSetup()
     {
+        if (!Env.IsDevelopment()) return;
+
         if (await AdminAccountService.AdminExistsAsync())
         {
             errorMessage = "An admin account already exists.";

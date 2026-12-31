@@ -3,7 +3,7 @@ Card Shop Inventory Management System
 
 A web application for a local trading card shop to track inventory, take customer hold requests, and generate reports. It is built with Blazor Server, .NET 8, Entity Framework Core, and SQLite.
 
-Live demo: https://cardshopinventory.onrender.com (free tier, so the first load after inactivity can take about a minute, and data resets on redeploy)
+Live demo: https://cardshopinventory.onrender.com (free tier, so the first load after inactivity can take about a minute, and the data resets to sample items whenever the host restarts)
 
 Features
 
@@ -15,7 +15,7 @@ Request a hold on any item (single cards or sealed product)
 
 Admin side (login required)
 
-First-run setup screen that creates the admin account
+Admin account created from the server's settings (`Admin__Username` and `Admin__Password`, at least 8 characters); a first-run setup screen is available in local development only
 Add, edit, and delete trading cards and sealed products, with image upload
 Review and fulfill or cancel customer hold requests
 Inventory report with title, timestamp, multiple columns, and totals

@@ -36,6 +36,19 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
+
+    // Admin:Username and Admin:Password come from the host's settings, never from the repository.
+    await StartupSeeder.SeedAdminAsync(
+        scope.ServiceProvider.GetRequiredService<IAdminAccountService>(),
+        app.Configuration["Admin:Username"],
+        app.Configuration["Admin:Password"],
+        app.Logger);
+
+    if (app.Configuration.GetValue<bool>("Seed:SampleData"))
+    {
+        await StartupSeeder.SeedSampleInventoryAsync(
+            scope.ServiceProvider.GetRequiredService<IDbContextFactory<AppDbContext>>());
+    }
 }
 
 //Tells ASP.NET to trust Render
